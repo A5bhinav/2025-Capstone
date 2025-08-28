@@ -1,0 +1,44 @@
+const int relayPin1 = D10;
+const int relayPin2 = D9;
+const int relayPin3 = D8;
+
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(relayPin1, OUTPUT);
+  pinMode(relayPin2, OUTPUT);
+  pinMode(relayPin3, OUTPUT);
+  digitalWrite(relayPin1, LOW); // start off (for active low relays)
+  digitalWrite(relayPin2, LOW); // start off (for active low relays)
+  digitalWrite(relayPin3, LOW); // start off (for active low relays)
+}
+
+void loop() {
+  if (Serial.available()) {
+    String command = Serial.readStringUntil('\n');
+    command.trim();
+
+    if (command == "on1") {
+      digitalWrite(relayPin1, HIGH); // Relay ON (active low)
+      Serial.println("Relay ON");
+    } else if (command == "off1") {
+      digitalWrite(relayPin1, LOW); // Relay OFF
+      Serial.println("Relay OFF");
+    }
+    if (command == "on2") {
+      digitalWrite(relayPin2, HIGH); // Relay ON (active low)
+      Serial.println("Relay ON");
+    } else if (command == "off2") {
+      digitalWrite(relayPin2, LOW); // Relay OFF
+      Serial.println("Relay OFF");
+    }
+
+    if (command == "on3") {
+      digitalWrite(relayPin3, HIGH); // Relay ON (active low)
+      Serial.println("Relay ON");
+    } else if (command == "off3") {
+      digitalWrite(relayPin3, LOW); // Relay OFF
+      Serial.println("Relay OFF");
+    }
+  }
+}
